@@ -1,0 +1,44 @@
+services:
+  apkeepapi:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: apkeepapi
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./downloads:/downloads
+      - ./data:/data
+    environment:
+      - DOWNLOADS_DIR=/downloads
+      - DATA_DIR=/data
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    restart: unless-stopped
+    init: true                 # proper signal handling & zombie reaping
+    read_only: true            # root filesystem read-only (security + less I/O)
+    tmpfs:
+      - /tmp:noexec,nosuid,size=100m
+    deploy:
+      resources:
+        limits:
+          cpus: '1.5'
+          memory: 512M
+        reservations:
+          cpus: '0.5'
+          memory: 128M
+    ulimits:
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3

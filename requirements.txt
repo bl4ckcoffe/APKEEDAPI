@@ -1,0 +1,7 @@
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+pydantic==2.10.3
+gpapi==0.4.4
+aiofiles==24.1.0
+gunicorn==23.0.0

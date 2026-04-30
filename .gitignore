@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Runtime data / secrets
+data/config.json
+downloads/
+*.apk
+*.log
+*.bak
+*.tmp
+
+# OS
+.DS_Store
+Thumbs.db
